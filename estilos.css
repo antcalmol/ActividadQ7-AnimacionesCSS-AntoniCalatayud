@@ -1,0 +1,141 @@
+@import url("https://fonts.googleapis.com/css2?family=Playwrite+GB+J+Guides&display=swap");
+
+:root {
+  --tipografia1: "Playwrite GB J Guides", cursive;
+  --tipografia2: Verdana, sans-serif;
+  --margen: 20px;
+  --color: white;
+  --color1: #c94fe8;
+  --color2: #e87d4f;
+}
+body {
+  margin: 0;
+  display: grid;
+  grid-template-rows: 1fr 3fr 1fr;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: var(--color);
+  font-family: var(--tipografia2);
+  font-weight: lighter;
+  background: linear-gradient(to top, var(--color1), var(--color2)) no-repeat;
+}
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  font-family: var(--tipografia1);
+}
+h1 {
+  font-size: 50px;
+}
+nav {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  font-family: var(--tipografia1);
+}
+nav a {
+  margin-right: var(--margen);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+nav a:hover {
+  font-weight: bold;
+}
+.logo {
+  /*
+  animation-name: glow;
+  animation-duration: 3s;
+  animation-delay: 2s;
+  animation-iteration-count: 2;
+  animation-timing-function: linear;
+  animation-fill-mode:forwards;
+  */
+  width: 100px;
+  opacity: 0;
+  /*
+  animation: name, duration, delay, count, timing-function, fill-mode;
+  */
+  animation: glow 3s 2s 2 linear forwards;
+}
+
+@keyframes glow {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.5);
+  }
+
+  50% {
+    opacity: 0.75;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.servicios {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  border: 1px solid;
+}
+.servicio {
+  display: flex;
+  margin: var(--margen);
+  text-shadow: none;
+  transition: text-shadow 1s ease;
+}
+.img-servicios {
+  max-width: 150px;
+  transition: transform 0.3s ease;
+}
+.servicio:hover {
+  text-shadow: 0px 0px 10px rgba(255, 255, 0, 0.9);
+}
+.img-servicios:hover {
+  transform: scale(1.5);
+  box-sizing: content-box;
+}
+footer {
+  font-family: var(--tipografia1);
+  text-align: center;
+}
+@media (max-width: 850px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: var(--margen);
+    height: auto;
+    min-height: 100vh;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .servicios {
+    flex-direction: column;
+  }
+  .img-servicios {
+    max-width: 100px;
+  }
+  footer {
+    font-size: small;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo {
+    animation: none;
+    opacity: 1;
+  }
+  .servicio,
+  .img-servicios {
+    transition: none;
+  }
+}
